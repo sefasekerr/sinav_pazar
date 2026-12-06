@@ -1,0 +1,40 @@
+@{
+    ViewData["Title"] = "Giriş Yap";
+}
+
+<div class="kart kart-genislik mx-auto">
+    <span class="eyebrow">Hoş geldiniz</span>
+    <h2 class="mb-2">Hesabınıza giriş yapın</h2>
+    <p class="mb-4">E-posta adresiniz ve şifrenizle devam edin.</p>
+
+    <!-- POST: HesapController.Giris(string mail, string sifre) -->
+    <form asp-controller="Hesap" asp-action="Giris" method="post">
+        <div class="mb-3">
+            <label class="form-label" for="girisMail">E-posta</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="girisMail" name="mail" placeholder="adiniz@mail.com" required>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label" for="girisSifre">Şifre</label>
+            <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="girisSifre" name="sifre" placeholder="••••••••" required>
+                <button class="btn btn-light border toggle-pwd" type="button" data-target="girisSifre" aria-label="Şifreyi göster/gizle">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Giriş Yap <i class="bi bi-arrow-right ms-1"></i>
+        </button>
+    </form>
+
+    <p class="text-center small mt-4 mb-0">
+        Hesabınız yok mu?
+        <a asp-controller="Hesap" asp-action="Kayit" class="fw-semibold text-decoration-none">Kayıt Ol</a>
+    </p>
+</div>

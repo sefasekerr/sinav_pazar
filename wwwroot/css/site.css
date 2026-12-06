@@ -1,0 +1,127 @@
+/* ===== Sade tema (hocanın Nexora renklerinden) ===== */
+:root {
+    --n-primary: #155EEF;
+    --n-secondary: #6941C6;
+    --n-navy: #0B1437;
+    --n-slate: #667085;
+    --n-bg: #F7F9FC;
+    --n-border: #E4E7EC;
+    --bs-primary: #155EEF;
+    --bs-primary-rgb: 21, 94, 239;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--n-slate);
+    background: var(--n-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Sora', sans-serif;
+    color: var(--n-navy);
+    letter-spacing: -0.02em;
+}
+
+.text-slate { color: var(--n-slate) !important; }
+
+/* Menü */
+.nav-sade {
+    background: #fff;
+    border-bottom: 1px solid var(--n-border);
+}
+.navbar-brand { color: var(--n-navy); }
+.logo-kutu {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800;
+    background: linear-gradient(135deg, var(--n-primary), var(--n-secondary));
+}
+
+.sayfa { flex: 1; padding: 3rem 0; }
+
+/* Kart */
+.kart-genislik { max-width: 460px; }
+.kart-genis { max-width: 720px; }
+.kart {
+    background: #fff;
+    border: 1px solid var(--n-border);
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(11, 20, 55, .06);
+    padding: 2.25rem;
+}
+
+.eyebrow {
+    display: inline-block;
+    font-size: .75rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: .08em;
+    color: var(--n-primary);
+    margin-bottom: .5rem;
+}
+
+.ikon-kutu {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    color: var(--n-primary);
+    background: #EEF2FF;
+}
+
+/* Form */
+.form-label { font-weight: 500; color: var(--n-navy); font-size: .9rem; }
+.form-control { border-radius: 10px; padding: .65rem .9rem; border-color: var(--n-border); }
+.input-group-text { background: var(--n-bg); border-color: var(--n-border); border-radius: 10px; }
+.btn-primary {
+    border-radius: 10px;
+    padding: .7rem 1rem;
+    font-weight: 600;
+    background: var(--n-primary);
+    border-color: var(--n-primary);
+}
+.btn { border-radius: 10px; }
+
+/* 6 haneli kod kutuları */
+.otp-input {
+    width: 48px; height: 56px;
+    font-size: 1.35rem; font-weight: 700;
+    text-align: center;
+    border-radius: 10px;
+    border: 1px solid var(--n-border);
+    background: var(--n-bg);
+}
+.otp-input:focus {
+    outline: none;
+    border-color: var(--n-primary);
+    background: #fff;
+    box-shadow: 0 0 0 .2rem rgba(21, 94, 239, .15);
+}
+
+/* Profil */
+.avatar {
+    width: 72px; height: 72px;
+    border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--n-primary), var(--n-secondary));
+}
+.bilgi-satir {
+    display: flex; gap: 1rem;
+    padding: .9rem 0;
+    border-bottom: 1px solid var(--n-border);
+}
+.bilgi-satir:last-child { border-bottom: 0; }
+.bilgi-satir i { color: var(--n-primary); font-size: 1.1rem; }
+.bilgi-baslik { font-size: .8rem; color: var(--n-slate); }
+.bilgi-deger { color: var(--n-navy); font-weight: 500; }
+
+.guvenlik-kutu {
+    border: 1px solid var(--n-border);
+    border-radius: 14px;
+    padding: 1rem 1.25rem;
+    background: var(--n-bg);
+}
+.form-switch .form-check-input { width: 3em; height: 1.5em; cursor: pointer; }

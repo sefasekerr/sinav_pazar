@@ -1,0 +1,41 @@
+@{
+    ViewData["Title"] = "Kod Doğrulama";
+    // Bu sayfa hem KAYIT hem 2FA açıksa GİRİŞ için kullanılır.
+    // Controller'dan: ViewBag.Mail = "kullanici@mail.com";  (ekranda gösterilir)
+}
+
+<div class="kart kart-genislik mx-auto text-center">
+    <div class="ikon-kutu mb-3"><i class="bi bi-shield-lock"></i></div>
+    <span class="eyebrow d-block">Doğrulama</span>
+    <h2 class="mb-2">E-postanızı kontrol edin</h2>
+    <p class="mb-4">
+        <strong class="text-dark">@(ViewBag.Mail ?? "adiniz@mail.com")</strong>
+        adresine gönderilen 6 haneli kodu girin.
+    </p>
+
+    <!-- POST: HesapController.KodKontrol(string kod)
+         "kod" gizli alanı 6 kutudaki rakamları JS ile birleştirir (ör. "482915").
+         İstersen hocanın yöntemi gibi kod1..kod6 olarak da tek tek alabilirsin. -->
+    <form asp-controller="Hesap" asp-action="KodKontrol" method="post">
+        <input type="hidden" name="kod" id="tamKod" />
+
+        <div class="d-flex justify-content-center gap-2 mb-4">
+            <input type="text" class="otp-input" name="kod1" maxlength="1" inputmode="numeric" autocomplete="one-time-code" required>
+            <input type="text" class="otp-input" name="kod2" maxlength="1" inputmode="numeric" required>
+            <input type="text" class="otp-input" name="kod3" maxlength="1" inputmode="numeric" required>
+            <input type="text" class="otp-input" name="kod4" maxlength="1" inputmode="numeric" required>
+            <input type="text" class="otp-input" name="kod5" maxlength="1" inputmode="numeric" required>
+            <input type="text" class="otp-input" name="kod6" maxlength="1" inputmode="numeric" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            Doğrula <i class="bi bi-shield-check ms-1"></i>
+        </button>
+    </form>
+
+    <p class="small mt-4 mb-0">
+        <a asp-controller="Hesap" asp-action="Giris" class="text-decoration-none">
+            <i class="bi bi-arrow-left"></i> Giriş ekranına dön
+        </a>
+    </p>
+</div>

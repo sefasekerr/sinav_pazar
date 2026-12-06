@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "Bilgilerim";
+    // Düzenleme için açılırsa mevcut değerleri ViewBag ile doldurabilirsin:
+    // ViewBag.Ad, ViewBag.Soyad, ViewBag.Telefon, ViewBag.Adres, ViewBag.KisaBilgi
+}
+
+<div class="kart kart-genis mx-auto">
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <div class="ikon-kutu"><i class="bi bi-person-vcard"></i></div>
+        <div>
+            <span class="eyebrow mb-0">Son adım</span>
+            <h2 class="mb-0">Kişisel bilgileriniz</h2>
+        </div>
+    </div>
+
+    <!-- POST: HesapController.BilgiKaydet(string ad, string soyad, string telefon, string adres, string kisaBilgi) -->
+    <form asp-controller="Hesap" asp-action="BilgiKaydet" method="post">
+        <div class="row g-3">
+            <div class="col-sm-6">
+                <label class="form-label" for="ad">Ad</label>
+                <input type="text" class="form-control" id="ad" name="ad" value="@ViewBag.Ad" placeholder="Ahmet" maxlength="50" required>
+            </div>
+            <div class="col-sm-6">
+                <label class="form-label" for="soyad">Soyad</label>
+                <input type="text" class="form-control" id="soyad" name="soyad" value="@ViewBag.Soyad" placeholder="Yılmaz" maxlength="50" required>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" for="telefon">Telefon</label>
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                    <input type="tel" class="form-control" id="telefon" name="telefon" value="@ViewBag.Telefon" placeholder="05xx xxx xx xx" maxlength="15" required>
+                </div>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" for="adres">Adres</label>
+                <textarea class="form-control" id="adres" name="adres" rows="2" maxlength="250" placeholder="Mahalle, sokak, ilçe / il" required>@ViewBag.Adres</textarea>
+            </div>
+
+            <div class="col-12">
+                <label class="form-label" for="kisaBilgi">Kısa bilgi</label>
+                <textarea class="form-control" id="kisaBilgi" name="kisaBilgi" rows="3" maxlength="500" placeholder="Kendinizden kısaca bahsedin">@ViewBag.KisaBilgi</textarea>
+            </div>
+
+            <div class="col-12 mt-4">
+                <button type="submit" class="btn btn-primary w-100">
+                    Kaydet <i class="bi bi-check2 ms-1"></i>
+                </button>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Profilim";
+    // Controller'dan gönderilecek değerler:
+    // ViewBag.Mail, ViewBag.Ad, ViewBag.Soyad, ViewBag.Telefon, ViewBag.Adres, ViewBag.KisaBilgi
+    // ViewBag.IkiFaktor  (bool: true = açık)
+    string ad = ViewBag.Ad ?? "Ad";
+    string soyad = ViewBag.Soyad ?? "Soyad";
+    bool ikiFaktor = ViewBag.IkiFaktor ?? false;
+    string basHarfler = $"{(ad.Length > 0 ? ad[0] : ' ')}{(soyad.Length > 0 ? soyad[0] : ' ')}".ToUpper();
+}
+
+<div class="kart kart-genis mx-auto">
+
+    <!-- ÜST KISIM: avatar + ad + çıkış -->
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+        <div class="avatar">@basHarfler</div>
+        <div class="flex-grow-1">
+            <h2 class="mb-0">@ad @soyad</h2>
+            <small>@(ViewBag.Mail ?? "adiniz@mail.com")</small>
+        </div>
+        <form asp-controller="Hesap" asp-action="Cikis" method="post">
+            <button type="submit" class="btn btn-outline-danger btn-sm">
+                <i class="bi bi-box-arrow-right"></i> Çıkış
+            </button>
+        </form>
+    </div>
+
+    <!-- SEKMELER -->
+    <ul class="nav nav-pills mb-4" role="tablist">
+        <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="pill" data-bs-target="#sekme-bilgi" type="button">
+                <i class="bi bi-person"></i> Bilgilerim
+            </button>
+        </li>
+        <li class="nav-item">
+            <button class="nav-link" data-bs-toggle="pill" data-bs-target="#sekme-guvenlik" type="button">
+                <i class="bi bi-shield-lock"></i> Güvenlik
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content">
+
+        <!-- 1. SEKME: BİLGİLER (sadece görüntüleme) -->
+        <div class="tab-pane fade show active" id="sekme-bilgi">
+            <div class="bilgi-satir">
+                <i class="bi bi-person"></i>
+                <div>
+                    <div class="bilgi-baslik">Ad Soyad</div>
+                    <div class="bilgi-deger">@ad @soyad</div>
+                </div>
+            </div>
+            <div class="bilgi-satir">
+                <i class="bi bi-telephone"></i>
+                <div>
+                    <div class="bilgi-baslik">Telefon</div>
+                    <div class="bilgi-deger">@(ViewBag.Telefon ?? "-")</div>
+                </div>
+            </div>
+            <div class="bilgi-satir">
+                <i class="bi bi-geo-alt"></i>
+                <div>
+                    <div class="bilgi-baslik">Adres</div>
+                    <div class="bilgi-deger">@(ViewBag.Adres ?? "-")</div>
+                </div>
+            </div>
+            <div class="bilgi-satir">
+                <i class="bi bi-card-text"></i>
+                <div>
+                    <div class="bilgi-baslik">Kısa bilgi</div>
+                    <div class="bilgi-deger">@(ViewBag.KisaBilgi ?? "-")</div>
+                </div>
+            </div>
+
+            <a asp-controller="Hesap" asp-action="BilgiForm" class="btn btn-light border w-100 mt-3">
+                <i class="bi bi-pencil"></i> Bilgilerimi düzenle
+            </a>
+        </div>
+
+        <!-- 2. SEKME: GÜVENLİK (2FA aç/kapat) -->
+        <div class="tab-pane fade" id="sekme-guvenlik">
+            <!-- POST: HesapController.IkiFaktorAyarla(bool ikiFaktor)
+                 Switch işaretliyse "true" gider; işaretli değilse hiçbir şey gitmez → bool varsayılanı false olur. -->
+            <form asp-controller="Hesap" asp-action="IkiFaktorAyarla" method="post" id="ikiFaktorForm">
+                <div class="guvenlik-kutu d-flex align-items-center justify-content-between gap-3">
+                    <div>
+                        <h6 class="mb-1">İki faktörlü doğrulama</h6>
+                        <small>
+                            Açıkken her girişte e-postanıza gönderilen kod sorulur.
+                        </small>
+                        <div class="mt-2">
+                            @if (ikiFaktor)
+                            {
+                                <span class="badge text-bg-success"><i class="bi bi-check-circle"></i> Açık</span>
+                            }
+                            else
+                            {
+                                <span class="badge text-bg-secondary"><i class="bi bi-x-circle"></i> Kapalı</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="form-check form-switch m-0">
+                        <input class="form-check-input" type="checkbox" role="switch" id="ikiFaktor" name="ikiFaktor" value="true"
+                               @(ikiFaktor ? "checked" : "") onchange="this.form.submit()">
+                    </div>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
